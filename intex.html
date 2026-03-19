@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrY cars RMD | Premium Car Service</title>
+    <style>
+        /* CSS Variables for easy color management */
+        :root {
+            --primary: #ff4757;
+            --secondary: #2f3542;
+            --accent: #ffa502;
+            --light: #f1f2f6;
+            --dark: #1e272e;
+            --success: #2ed573;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #2c3e50 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--primary);
+        }
+
+        .logo-title {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .promo-banner {
+            background: var(--accent);
+            color: var(--dark);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Services Grid */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .book-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        .book-btn:hover {
+            background-color: #26af5a;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+
+        .contact-info {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: #111;
+            color: #777;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-title">TrY cars RMD</div>
+        <p>Your Trusted Partner in Car Care</p>
+        <div class="promo-banner">🔥 SPECIAL 50% OFFER TODAY! 🔥</div>
+    </header>
+
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 1rem;">Our Premium Services</h2>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div>
+                    <h3>General Checkup</h3>
+                    <p class="old-price">Rs 598</p>
+                    <p class="price">Rs 299</p>
+                </div>
+                <button class="book-btn" onclick="sendWhatsApp('General Checkup', '299')">Book Now</button>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <h3>Oil Service</h3>
+                    <p class="old-price">Rs 518</p>
+                    <p class="price">Rs 259</p>
+                </div>
+                <button class="book-btn" onclick="sendWhatsApp('Oil Service', '259')">Book Now</button>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <h3>Brake Checkup</h3>
+                    <p class="old-price">Rs 998</p>
+                    <p class="price">Rs 499</p>
+                </div>
+                <button class="book-btn" onclick="sendWhatsApp('Brake Checkup', '499')">Book Now</button>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <h3>Engine & Suspension</h3>
+                    <p class="old-price">Rs 1998</p>
+                    <p class="price">Rs 999</p>
+                </div>
+                <button class="book-btn" onclick="sendWhatsApp('Suspension and Engine performance checking', '999')">Book Now</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="contact-box">
+        <h2>Get In Touch</h2>
+        <div class="contact-info">
+            <p>📍 <strong>Address:</strong> Ramanathapuram</p>
+            <p>📞 <strong>Mobile:</strong> +91 7550302740</p>
+            <p>🕒 <strong>Hours:</strong> 9:00 AM - 8:00 PM</p>
+        </div>
+    </section>
+
+    <a href="https://wa.me/917550302740" class="whatsapp-float" target="_blank">
+        W
+    </a>
+
+    <footer>
+        &copy; 2024 TrY cars RMD. All Rights Reserved.
+    </footer>
+
+    <script>
+        function sendWhatsApp(serviceName, price) {
+            const phoneNumber = "917550302740";
+            const message = `Hello TrY cars RMD! I would like to book a service.%0A%0A*Service:* ${serviceName}%0A*Price:* Rs ${price}%0A*Offer:* 50% OFF Applied%0A%0APlease let me know the available time slots.`;
+            
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+            
+            // Redirect to WhatsApp
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
